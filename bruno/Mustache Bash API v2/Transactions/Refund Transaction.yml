@@ -1,0 +1,19 @@
+info:
+  name: Refund Transaction
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{host}}/{{version}}/transactions/"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

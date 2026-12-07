@@ -1,0 +1,23 @@
+info:
+  name: List Promos
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/promos?eventId=d716bc1b-4fae-45e1-be80-b359da47a1ea"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  params:
+    - name: eventId
+      value: d716bc1b-4fae-45e1-be80-b359da47a1ea
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

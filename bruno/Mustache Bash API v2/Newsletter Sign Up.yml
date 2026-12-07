@@ -1,0 +1,22 @@
+info:
+  name: Newsletter Sign Up
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/sites/mustachebash.com/mailing-list"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"email":"furfaro.joe+1795576323@gmail.com","firstName":"Joe","lastName":"Furfaro"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

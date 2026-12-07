@@ -1,0 +1,24 @@
+info:
+  name: Create Promo
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/promos"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"type":"coupon","productId":"7d8d719b-56c9-4518-8533-88466b68ee9f","maxUses":1000,"flatDiscount":17,"meta":{"advertisingPartner":"Almost Nakey"}}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

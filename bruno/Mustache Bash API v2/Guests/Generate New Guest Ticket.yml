@@ -1,0 +1,23 @@
+info:
+  name: Generate New Guest Ticket
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/guests/017f9d26-12b4-4eb6-99b5-46783c134182/tickets"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Disables all other tickets, generates a new ticket for the guest

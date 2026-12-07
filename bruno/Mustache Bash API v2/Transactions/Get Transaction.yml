@@ -1,0 +1,19 @@
+info:
+  name: Get Transaction
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/transactions/475cd514-725e-48f6-9f5d-42cfa4ee9ee0"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

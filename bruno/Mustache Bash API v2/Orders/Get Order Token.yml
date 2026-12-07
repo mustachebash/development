@@ -1,0 +1,19 @@
+info:
+  name: Get Order Token
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/orders/a4d00116-e2c3-4244-901c-a092ac5d8972/token"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

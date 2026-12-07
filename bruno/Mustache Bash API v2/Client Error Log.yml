@@ -1,0 +1,22 @@
+info:
+  name: Client Error Log
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/errors"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"message":"Shit Broke","stack":"Shit broke here\\nthen here\\nthen here","name":"ShitBrokeError","path":"https://mustachebash.com/mytickets"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

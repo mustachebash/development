@@ -1,0 +1,53 @@
+opencollection: 1.0.0
+
+info:
+  name: Mustache Bash API v2
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+  scripts:
+    - type: before-request
+      code: |-
+        const CryptoJS = require('crypto-js');
+
+        const b64url = (wordArray) =>
+          CryptoJS.enc.Base64.stringify(wordArray)
+            .replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+        const encode = (obj) => b64url(CryptoJS.enc.Utf8.parse(JSON.stringify(obj)));
+
+        const now = Math.floor(Date.now() / 1000);
+        const header = { alg: 'HS256', typ: 'JWT' };
+        const payload = {
+          iss: 'mustachebash',
+          sub: bru.getEnvVar('userId'),
+          role: bru.getEnvVar('userRole'),
+          name: bru.getEnvVar('userName'),
+          iat: now,
+          exp: now + 60 * 20
+        };
+
+        const unsigned = `${encode(header)}.${encode(payload)}`;
+        const signature = b64url(CryptoJS.HmacSHA256(unsigned, bru.getEnvVar('jwtSecret')));
+        const token = `${unsigned}.${signature}`;
+
+        // req.setHeader('Authorization', `Bearer ${token}`);
+        bru.setVar('accessToken', token); // and set Auth → Bearer Token → {{accessToken}}
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

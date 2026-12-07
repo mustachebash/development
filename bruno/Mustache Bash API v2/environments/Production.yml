@@ -1,0 +1,23 @@
+name: Production
+variables:
+  - name: host
+    value: https://api.mustachebash.com
+    description: ""
+  - name: version
+    value: v1
+    description: ""
+  - name: userId
+    value: "{{process.env.MUSTACHE_BASH_AUTH_USERNAME}}"
+    description: ""
+  - name: userRole
+    value: root
+    description: ""
+  - name: userName
+    value: Joe Furfaro
+    description: ""
+  - secret: true
+    name: jwtSecret
+    description: ""
+  - name: currentEventId
+    value: 86c2d349-1131-4f51-a750-34c3a2446897
+    description: ""

@@ -1,0 +1,24 @@
+info:
+  name: Check In with Ticket
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/check-ins"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  body:
+    type: json
+    data: '{"ticketToken":""}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

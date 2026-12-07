@@ -1,0 +1,19 @@
+info:
+  name: CORS
+  type: http
+  seq: 1
+
+http:
+  method: OPTIONS
+  url: "{{host}}/{{version}}/users"
+  headers:
+    - name: Origin
+      value: https://localhost:8080
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

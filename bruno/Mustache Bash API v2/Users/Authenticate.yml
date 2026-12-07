@@ -1,0 +1,25 @@
+info:
+  name: Authenticate
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/authenticate"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Origin
+      value: http://localhost:8080
+      disabled: true
+  body:
+    type: json
+    data: '{"username":"{{process.env.MUSTACHE_BASH_AUTH_USERNAME}}","password":"{{process.env.MUSTACHE_BASH_AUTH_PASSWORD}}"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

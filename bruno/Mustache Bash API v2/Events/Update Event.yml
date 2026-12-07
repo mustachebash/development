@@ -1,0 +1,39 @@
+info:
+  name: Update Event
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{host}}/{{version}}/events/:id"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: id
+      value: 86c2d349-1131-4f51-a750-34c3a2446897
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "openingSales": "2026-12-08T18:00:00.000Z",
+        "meta": {
+          "currentTicket": "7288b9a1-0718-4301-b9c1-2816f9ca82c1",
+          "ticketsOrder": [
+            "7288b9a1-0718-4301-b9c1-2816f9ca82c1",
+            "6bcb3790-3697-4520-94a8-f226d7de61a9",
+            "b8f10491-1bff-415f-bb6d-2ea32eafe767"
+          ]
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

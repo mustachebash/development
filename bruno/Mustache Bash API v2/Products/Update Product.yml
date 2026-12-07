@@ -1,0 +1,36 @@
+info:
+  name: Update Product
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{host}}/{{version}}/products/:productId"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: productId
+      value: 7288b9a1-0718-4301-b9c1-2816f9ca82c1
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+      //     "name": "Gift-A-Bash (VIP 2-Pack)"
+        "meta": {
+          "saleEndsAt": "2027-01-01T08:00:00Z",
+          "saleStartsAt": "2026-12-08T18:00:00Z",
+          "ticketsPerPack": 2
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

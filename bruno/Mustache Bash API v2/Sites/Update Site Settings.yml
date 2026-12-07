@@ -1,0 +1,24 @@
+info:
+  name: Update Site Settings
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{host}}/{{version}}/sites//settings"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"enableApplePay":true}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

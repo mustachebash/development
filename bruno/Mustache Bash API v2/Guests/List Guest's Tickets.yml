@@ -1,0 +1,38 @@
+info:
+  name: List Guest's Tickets
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/guests/b1b801e4-1e20-4ffb-9dd5-a3ffb44358c6/tickets?eventId=b345946a-8220-4d50-84ea-502138201f3f&eventId=c67d8952-539c-40b4-a7d1-1b2c9dc5e803"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  params:
+    - name: limit
+      value: "100"
+      type: query
+      disabled: true
+    - name: eventId
+      value: b345946a-8220-4d50-84ea-502138201f3f
+      type: query
+    - name: eventId
+      value: c67d8952-539c-40b4-a7d1-1b2c9dc5e803
+      type: query
+    - name: sort
+      value: desc
+      type: query
+      disabled: true
+    - name: orderBy
+      value: created
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

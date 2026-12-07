@@ -1,0 +1,19 @@
+info:
+  name: Get Transaction Tickets
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/transactions/974473d5-df89-4237-bcb7-0ff402f42334/tickets"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

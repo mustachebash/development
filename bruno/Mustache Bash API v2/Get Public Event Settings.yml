@@ -1,0 +1,16 @@
+info:
+  name: Get Public Event Settings
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/event-settings/45fdbc90-19a1-4a5c-ac69-345afceb5d39"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

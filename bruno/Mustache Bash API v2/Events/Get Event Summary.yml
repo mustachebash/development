@@ -1,0 +1,19 @@
+info:
+  name: Get Event Summary
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/events//summary"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

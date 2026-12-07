@@ -1,0 +1,38 @@
+info:
+  name: List Guests
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/guests?eventId=34a99b2a-f826-406a-8227-921efd03ebff&orderBy=created"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  params:
+    - name: limit
+      value: "100"
+      type: query
+      disabled: true
+    - name: eventId
+      value: 34a99b2a-f826-406a-8227-921efd03ebff
+      type: query
+    - name: eventId
+      value: c67d8952-539c-40b4-a7d1-1b2c9dc5e803
+      type: query
+      disabled: true
+    - name: sort
+      value: desc
+      type: query
+      disabled: true
+    - name: orderBy
+      value: created
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

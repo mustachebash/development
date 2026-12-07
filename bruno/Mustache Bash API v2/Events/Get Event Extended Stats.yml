@@ -1,0 +1,19 @@
+info:
+  name: Get Event Extended Stats
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/events/af9fd554-4a99-484a-b7fe-86a7d5401b88/extended-stats"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

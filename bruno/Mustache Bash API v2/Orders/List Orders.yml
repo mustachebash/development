@@ -1,0 +1,31 @@
+info:
+  name: List Orders
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/orders?eventId=2cc78886-75c2-4006-8e79-5a5f523533b1"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  params:
+    - name: productId
+      value: 11c2f51e-407d-45be-b8a0-8247ac2f9cd3
+      type: query
+      disabled: true
+    - name: eventId
+      value: 2cc78886-75c2-4006-8e79-5a5f523533b1
+      type: query
+    - name: status
+      value: complete
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,19 @@
+info:
+  name: Get Event Chart
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{host}}/{{version}}/events/a0ae862c-1755-497c-b843-8457b5696a2a/chart"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,22 @@
+info:
+  name: Create Order
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}/{{version}}/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"customer":{"firstName":"Joe","lastName":"Furfaro","email":"furfaro.joe+1795576323@gmail.com"},"cart":[{"productId":"67cb4b8a-6f95-4140-9541-b93474791817","quantity":1}],"paymentMethodNonce":"fake-valid-visa-nonce"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

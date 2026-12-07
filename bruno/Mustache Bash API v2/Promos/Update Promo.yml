@@ -1,0 +1,24 @@
+info:
+  name: Update Promo
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{host}}/{{version}}/promos/047ab388-d870-458b-b69f-545f29497c66"
+  headers:
+    - name: Authorization
+      value: Bearer {{accessToken}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"status":"disabled"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
