@@ -85,6 +85,7 @@ CREATE TABLE products (
 	max_quantity INT,
 	available_from TIMESTAMP,
 	available_until TIMESTAMP,
+	next_tier_product_id uuid,
 	target_product_id uuid,
 	created TIMESTAMP NOT NULL DEFAULT NOW(),
 	updated TIMESTAMP NOT NULL DEFAULT NOW(),
@@ -95,6 +96,7 @@ CREATE TABLE products (
 	FOREIGN KEY (updated_by) REFERENCES users (id),
 	FOREIGN KEY (event_id) REFERENCES events (id),
 	FOREIGN KEY (target_product_id) REFERENCES products (id),
+	FOREIGN KEY (next_tier_product_id) REFERENCES products (id),
 
 	CONSTRAINT admission_tier_not_null_when_ticket_type CHECK (
         (type != 'ticket') OR (type = 'ticket' AND admission_tier IS NOT NULL)
