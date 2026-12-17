@@ -3,6 +3,14 @@
 Guidance for AI coding agents (and humans) working in this repo. This file is
 provider-agnostic; tool-specific files such as `CLAUDE.md` point here.
 
+## Instruction scope
+
+This file covers the development environment and cross-repository workflow.
+Before modifying a submodule, read its `AGENTS.md` and any instructions in
+directories that apply to the files you're changing, where present. Follow
+the app's guidance for architecture, coding conventions, dependency management
+and validation.
+
 ## What this repo is
 
 `development` is the local development root for the Mustache Bash ticketing
@@ -104,6 +112,19 @@ Local URLs:
 
 The same apps also answer on `*.mustachebash.localhost`
 (`api.`, `admin.` and bare `mustachebash.localhost`).
+
+## Validation
+
+- Follow each affected submodule's testing and validation instructions.
+- For Compose changes, run `docker compose config --quiet`.
+- For nginx changes, run `docker compose exec nginx nginx -t` when the stack
+  is running.
+- For changes spanning multiple apps, verify the affected workflow through
+  the local HTTPS endpoints.
+- Mailgun and Mailchimp use **production API keys**. Use only
+  `joe@mustachebash.com` as the recipient or contact for all tests with
+  either service. Never send to a mailing list or modify other contacts.
+- Report what you tested, the results and any checks you couldn't run.
 
 ## Database
 
